@@ -22,15 +22,16 @@ import no.hvl.dat110.middleware.Node;
 import no.hvl.dat110.rpc.interfaces.NodeInterface;
 
 public class Util {
-	 
+
 	public static String activeIP = null;
-	public static int numReplicas = 4;  
-	
+	public static int numReplicas = 4;
+
 	/**
 	 * This method computes (lower <= id <= upper).
 	 * To use this method to compute (lower < id <= upper), ensure that the calling method increased the lower param by 1.
 	 * To use this method to compute (lower <= id < upper), ensure that the calling method increased the upper param by 1.
 	 * To use this method to compute (lower < id < upper), ensure that the calling method increased both the lower and upper params by 1.
+	 *
 	 * @param id
 	 * @param lower
 	 * @param upper
@@ -40,12 +41,18 @@ public class Util {
 		// Hint:
 		// using mod = 10, then the interval (6, 2) = (6, 7, 8, 9, 0, 1, 2)
 		// The interval (6, 2) using the notation above means; pred = 6 and node = 2
-		// if id = 4, then (6 < 4 <= 2) = false  
+		// if id = 4, then (6 < 4 <= 2) = false
 		// if id = 9, then (6 < 9 <= 2) = true
-		
+
 		// Task: given an identifier, id: check whether pred < id <= node
-		
-		return false;
+
+		if (lower.compareTo(upper) < 0) {
+			// Normal interval: (lower, upper]
+			return (id.compareTo(lower) >= 0 && id.compareTo(upper) <= 0);
+		}
+		// Wrap-around interval
+		// lower == upper → entire ring (edge case)
+		return (id.compareTo(lower) >= 0 || id.compareTo(upper) <= 0);
 
 	}
 	
